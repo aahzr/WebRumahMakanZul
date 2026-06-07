@@ -1,0 +1,45 @@
+====================================================================
+PANDUAN MENJALANKAN WEBSITE "WARUNG MAKAN ZULKIFLI" DI LAPTOP
+====================================================================
+
+LANGKAH 1: INSTALASI PYTHON (Jika Belum Ada)
+--------------------------------------------------------------------
+1. Buka browser dan pergi ke situs resmi Python: https://www.python.org/downloads/
+2. Klik tombol "Download Python" (biasanya versi terbaru seperti 3.12 atau 3.13).
+3. Setelah selesai diunduh, buka file installer-nya.
+4. **SANGAT PENTING:** Pada layar awal instalasi, pastikan Anda mencentang kotak "Add Python.exe to PATH" di bagian bawah!!!
+5. Klik "Install Now" dan tunggu sampai selesai.
+
+
+LANGKAH 2: BUKA PROYEK DI VS CODE
+--------------------------------------------------------------------
+1. Copy/pindahkan folder proyek ini (folder "WebResto") ke laptop
+2. Buka aplikasi Visual Studio Code (VS Code).
+3. Di VS Code, klik menu "File" di pojok kiri atas -> pilih "Open Folder...".
+4. Cari dan pilih folder "WebResto" yang sudah Anda pindahkan tadi.
+
+
+LANGKAH 3: INSTALASI FLASK (Dependensi)
+--------------------------------------------------------------------
+1. Di VS Code, buka Terminal dengan cara klik menu "Terminal" di atas -> pilih "New Terminal" (atau tekan shortcut: Ctrl + ` ).
+2. Di bagian bawah akan muncul jendela terminal. Ketikkan perintah berikut lalu tekan Enter:
+   
+   pip install -r requirements.txt
+
+   (Catatan: Jika error "pip is not recognized", coba perintah ini: python -m pip install -r requirements.txt)
+3. Tunggu proses download dan instalasi selesai. Anda harus terhubung ke internet pada langkah ini.
+
+
+LANGKAH 4: MENJALANKAN WEBSITE
+--------------------------------------------------------------------
+1. Setelah instalasi Flask selesai, ketikkan perintah berikut di terminal yang sama lalu tekan Enter:
+
+   python app.py
+
+2. Jika berhasil, akan muncul tulisan "Running on http://127.0.0.1:5000".
+3. Tekan dan tahan tombol "Ctrl" di keyboard Anda, lalu klik link http://127.0.0.1:5000 tersebut di terminal.
+4. Browser akan otomatis terbuka dan menampilkan website restoran Anda.
+
+--------------------------------------------------------------------
+Selesai! Website siap digunakan dan ditampilkan.
+Jika Anda ingin mematikan server website, klik di terminal VS Code lalu tekan "Ctrl + C".

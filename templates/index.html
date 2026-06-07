@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+            <div class="particle particle-4"></div>
+            <div class="particle particle-5"></div>
+        </div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-icon">✨</span>
+            <span>Rasa Autentik Sejak {{ restaurant.year_founded }}</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="title-line">Nikmati</span>
+            <span class="title-accent">Cita Rasa</span>
+            <span class="title-line">Nusantara</span>
+        </h1>
+        <p class="hero-subtitle">{{ restaurant.description }}</p>
+        <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary" id="hero-cta-menu">
+                <span>Jelajahi Menu</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline" id="hero-cta-contact">
+                <span>Hubungi Kami</span>
+            </a>
+        </div>
+        <div class="hero-stats">
+            {% for stat in stats %}
+            <div class="hero-stat">
+                <span class="stat-value" data-target="{{ stat.value }}" data-suffix="{{ stat.suffix }}">0{{ stat.suffix }}</span>
+                <span class="stat-label">{{ stat.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+            <span>Scroll ke bawah</span>
+        </a>
+    </div>
+</section>
+
+<!-- ============ ABOUT SECTION ============ -->
+<section class="about" id="about">
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="var(--cream)"></path>
+        </svg>
+    </div>
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image reveal-left">
+                <div class="image-frame">
+                    <img src="{{ url_for('static', filename='images/about.webp') }}" alt="Suasana Warung Nusantara" loading="lazy">
+                    <div class="image-accent"></div>
+                </div>
+                <div class="experience-badge">
+                    <span class="exp-number">8+</span>
+                    <span class="exp-text">Tahun<br>Pengalaman</span>
+                </div>
+            </div>
+            <div class="about-content reveal-right">
+                <span class="section-tag">Tentang Kami</span>
+                <h2 class="section-title">Cerita di Balik<br><span class="text-accent">Setiap Sajian</span></h2>
+                <p class="about-text">
+                    Warung Nusantara lahir dari kecintaan mendalam terhadap kekayaan kuliner Indonesia. 
+                    Dimulai dari dapur kecil di tahun 2018, kami berkomitmen menghadirkan hidangan autentik 
+                    dengan resep warisan yang telah diracik selama generasi.
+                </p>
+                <p class="about-text">
+                    Setiap hidangan kami disiapkan dengan bahan-bahan segar pilihan dan bumbu rempah asli 
+                    yang diracik setiap hari. Kami percaya bahwa makanan terbaik dibuat dengan hati dan 
+                    disajikan dengan ketulusan.
+                </p>
+                <div class="about-features">
+                    <div class="feature">
+                        <div class="feature-icon">🌿</div>
+                        <div>
+                            <h4>Bahan Segar</h4>
+                            <p>Bahan berkualitas dari pasar lokal setiap hari</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">👨‍🍳</div>
+                        <div>
+                            <h4>Chef Berpengalaman</h4>
+                            <p>Tim chef handal dengan resep turun-temurun</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">❤️</div>
+                        <div>
+                            <h4>Dibuat dengan Cinta</h4>
+                            <p>Setiap sajian disiapkan sepenuh hati</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ MENU SECTION ============ -->
+<section class="menu-section" id="menu">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag">Menu Kami</span>
+            <h2 class="section-title">Pilihan Menu <span class="text-accent">Favorit</span></h2>
+            <p class="section-desc">Jelajahi beragam hidangan khas Nusantara yang siap memanjakan lidah Anda</p>
+        </div>
+
+        <div class="menu-filter reveal-up">
+            {% for cat in categories %}
+            <button class="filter-btn {{ 'active' if cat.id == 'semua' }}" data-category="{{ cat.id }}" id="filter-{{ cat.id }}">
+                <span class="filter-icon">{{ cat.icon }}</span>
+                <span>{{ cat.label }}</span>
+            </button>
+            {% endfor %}
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+            {% for item in menu_items %}
+            <div class="menu-card reveal-up" data-category="{{ item.category }}">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='images/menu/' + item.image) }}" alt="{{ item.name }}" loading="lazy">
+                    <div class="card-overlay">
+                        {% if item.is_popular %}
+                        <span class="card-badge popular">🔥 Populer</span>
+                        {% endif %}
+                        {% if item.is_new %}
+                        <span class="card-badge new">✨ Baru</span>
+                        {% endif %}
+                    </div>
+                    {% if item.spicy_level > 0 %}
+                    <div class="spicy-indicator">
+                        {% for i in range(item.spicy_level) %}
+                        <span class="chili">🌶️</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3 class="card-title">{{ item.name }}</h3>
+                        <span class="card-category">{{ item.category | capitalize }}</span>
+                    </div>
+                    <p class="card-desc">{{ item.description }}</p>
+                    <div class="card-footer">
+                        <span class="card-price">Rp {{ "{:,.0f}".format(item.price).replace(",", ".") }}</span>
+                        <button class="card-order-btn" aria-label="Pesan {{ item.name }}">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ============ SPECIALTIES SECTION ============ -->
+<section class="specialties" id="specialties">
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,20 C360,80 720,0 1080,60 C1260,80 1380,30 1440,20 L1440,80 L0,80 Z" fill="var(--dark)"></path>
+        </svg>
+    </div>
+    <div class="specialties-bg">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag light">Menu Andalan</span>
+                <h2 class="section-title light">Yang Paling <span class="text-accent">Dicari</span></h2>
+                <p class="section-desc light">Hidangan favorit yang selalu menjadi pilihan utama pelanggan kami</p>
+            </div>
+
+            <div class="specialties-grid">
+                {% for item in popular_items[:3] %}
+                <div class="specialty-card reveal-up" style="--delay: {{ loop.index * 0.15 }}s">
+                    <div class="specialty-number">0{{ loop.index }}</div>
+                    <div class="specialty-image">
+                        <img src="{{ url_for('static', filename='images/menu/' + item.image) }}" alt="{{ item.name }}" loading="lazy">
+                    </div>
+                    <div class="specialty-content">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="specialty-meta">
+                            <span class="specialty-price">Rp {{ "{:,.0f}".format(item.price).replace(",", ".") }}</span>
+                            {% if item.spicy_level > 0 %}
+                            <span class="specialty-spicy">
+                                {% for i in range(item.spicy_level) %}🌶️{% endfor %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TESTIMONIALS SECTION ============ -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag">Ulasan Pelanggan</span>
+            <h2 class="section-title">Apa Kata <span class="text-accent">Mereka</span></h2>
+            <p class="section-desc">Cerita dan pengalaman para pelanggan setia kami</p>
+        </div>
+
+        <div class="testimonials-slider" id="testimonials-slider">
+            <div class="testimonials-track">
+                {% for testi in testimonials %}
+                <div class="testimonial-card">
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">{{ testi.text }}</p>
+                    <div class="testi-rating">
+                        {% for i in range(testi.rating) %}
+                        <span class="star">⭐</span>
+                        {% endfor %}
+                    </div>
+                    <div class="testi-author">
+                        <div class="testi-avatar">{{ testi.avatar_initial }}</div>
+                        <div class="testi-info">
+                            <h4>{{ testi.name }}</h4>
+                            <span>Pelanggan Setia</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn prev" id="testi-prev" aria-label="Previous testimonial">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="slider-dots" id="slider-dots"></div>
+                <button class="slider-btn next" id="testi-next" aria-label="Next testimonial">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section class="contact" id="contact">
+    <div class="section-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,60 C360,0 720,80 1080,20 C1260,0 1380,40 1440,60 L1440,80 L0,80 Z" fill="var(--cream)"></path>
+        </svg>
+    </div>
+    <div class="container">
+        <div class="section-header reveal-up">
+            <span class="section-tag">Hubungi Kami</span>
+            <h2 class="section-title">Kunjungi <span class="text-accent">Kami</span></h2>
+            <p class="section-desc">Kami selalu siap menyambut Anda dengan hidangan terbaik</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info reveal-left">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h4>Alamat</h4>
+                        <p>{{ restaurant.address }}</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <h4>Telepon</h4>
+                        <p>{{ restaurant.phone }}</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>{{ restaurant.email }}</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <div>
+                        <h4>Jam Buka</h4>
+                        <p>Senin - Jumat: {{ restaurant.hours.weekday }}</p>
+                        <p>Sabtu - Minggu: {{ restaurant.hours.weekend }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-map reveal-right">
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <div class="map-pin">📍</div>
+                        <h3>{{ restaurant.name }}</h3>
+                        <p>{{ restaurant.address }}</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary btn-sm">Buka di Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
